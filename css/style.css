@@ -1,0 +1,822 @@
+/* =========================================================
+   たかまつ心療内科クリニック - トップページ
+   配色：白・淡いブルー・淡いグリーン・アイボリー
+   アクセント：落ち着いた青緑
+   ========================================================= */
+
+:root {
+  --c-base: #ffffff;
+  --c-ivory: #fbf8f3;
+  --c-blue-pale: #eef5fb;
+  --c-green-pale: #eaf4ef;
+  --c-accent: #3f8f8a;       /* 落ち着いた青緑 */
+  --c-accent-dark: #357873;
+  --c-accent-soft: #d9ebe7;
+  --c-blue: #5a93c4;
+  --c-text: #353a3d;
+  --c-text-soft: #5c6468;
+  --c-line: #e3e8ea;
+  --c-available: #3f8f8a;
+  --c-few: #d98a3d;
+
+  --radius: 16px;
+  --radius-lg: 24px;
+  --shadow: 0 6px 24px rgba(63, 143, 138, 0.10);
+  --shadow-soft: 0 4px 16px rgba(0, 0, 0, 0.05);
+
+  --container: 1080px;
+  --gap: clamp(48px, 8vw, 96px);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Noto Sans JP", system-ui, sans-serif;
+  color: var(--c-text);
+  background: var(--c-base);
+  line-height: 1.85;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: 0.02em;
+  /* スマホ固定CTAの高さ分の余白 */
+  padding-bottom: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Zen Maru Gothic", "Noto Sans JP", sans-serif;
+  font-weight: 700;
+  line-height: 1.5;
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img,
+iframe {
+  max-width: 100%;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: clamp(20px, 5vw, 40px);
+}
+
+/* ===== アイコン（簡易・絵文字風 / 疑似要素） ===== */
+.ico-phone::before { content: "📞"; }
+.ico-pin::before { content: "📍"; }
+.ico-car::before { content: "🚗"; }
+.ico-clock::before { content: "🕒"; }
+
+/* ===== ボタン ===== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  padding: 16px 28px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 1.05rem;
+  line-height: 1.3;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+  cursor: pointer;
+  text-align: center;
+}
+
+.btn--primary {
+  background: var(--c-accent);
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(63, 143, 138, 0.35);
+}
+
+.btn--primary:hover {
+  background: var(--c-accent-dark);
+  transform: translateY(-2px);
+}
+
+.btn--ghost {
+  background: #fff;
+  color: var(--c-accent-dark);
+  border: 2px solid var(--c-accent-soft);
+}
+
+.btn--ghost:hover {
+  background: var(--c-green-pale);
+  transform: translateY(-2px);
+}
+
+.btn--block {
+  display: flex;
+  width: 100%;
+}
+
+/* ===== ヘッダー ===== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--c-line);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 12px;
+}
+
+.site-header__name {
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--c-accent-dark);
+}
+
+.site-header__tel {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  line-height: 1.2;
+}
+
+.site-header__tel-num {
+  display: block;
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--c-accent-dark);
+}
+
+.site-header__tel-note {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--c-text-soft);
+}
+
+/* ===== ヒーロー ===== */
+.hero {
+  background:
+    radial-gradient(1200px 500px at 100% -10%, var(--c-green-pale), transparent 60%),
+    linear-gradient(170deg, var(--c-blue-pale) 0%, var(--c-ivory) 100%);
+  padding-block: clamp(40px, 7vw, 72px);
+}
+
+.hero__inner {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: clamp(32px, 5vw, 56px);
+  align-items: center;
+}
+
+.hero__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.tag {
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid var(--c-accent-soft);
+  color: var(--c-accent-dark);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.hero__title {
+  font-size: clamp(1.7rem, 5.2vw, 2.6rem);
+  letter-spacing: 0.01em;
+}
+
+.hero__title-strong {
+  color: var(--c-accent-dark);
+}
+
+.hero__lead {
+  margin-top: 20px;
+  font-size: 1.05rem;
+  color: var(--c-text-soft);
+}
+
+.hero__cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.hero__note {
+  margin-top: 14px;
+  font-size: 0.9rem;
+  color: var(--c-text-soft);
+}
+
+/* 初診のご案内状況カード */
+.status-card {
+  background: #fff;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  padding: 26px 24px;
+  border: 1px solid var(--c-line);
+}
+
+.status-card__title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.15rem;
+  color: var(--c-accent-dark);
+  margin-bottom: 18px;
+}
+
+.status-card__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--c-available);
+  box-shadow: 0 0 0 4px var(--c-accent-soft);
+}
+
+.status-card__list {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--c-ivory);
+}
+
+.status-row__date {
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.status-badge {
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.status-badge--available {
+  background: var(--c-accent-soft);
+  color: var(--c-accent-dark);
+}
+
+.status-badge--few {
+  background: #fbeede;
+  color: var(--c-few);
+}
+
+.status-badge--full {
+  background: #efefef;
+  color: #888;
+}
+
+.status-card__foot {
+  border-top: 1px dashed var(--c-line);
+  padding-top: 14px;
+  margin-bottom: 18px;
+}
+
+.status-card__today {
+  font-weight: 700;
+  font-size: 0.98rem;
+}
+
+.status-card__parking {
+  margin-top: 6px;
+  font-size: 0.92rem;
+  color: var(--c-text-soft);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ===== 共通セクション ===== */
+.section {
+  padding-block: var(--gap);
+}
+
+.section--symptoms {
+  background: var(--c-base);
+}
+
+.section--doctor {
+  background: linear-gradient(180deg, var(--c-green-pale) 0%, var(--c-ivory) 100%);
+}
+
+.section--access {
+  background: var(--c-base);
+}
+
+.section__head {
+  text-align: center;
+  margin-bottom: clamp(28px, 4vw, 44px);
+}
+
+.section__eyebrow {
+  font-size: 0.8rem;
+  letter-spacing: 0.25em;
+  font-weight: 700;
+  color: var(--c-accent);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.section__title {
+  font-size: clamp(1.4rem, 4.4vw, 2rem);
+}
+
+.section__support {
+  text-align: center;
+  margin-top: 28px;
+  font-size: 1.02rem;
+  color: var(--c-text-soft);
+}
+
+/* ===== 2. 症状カード ===== */
+.symptom-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.symptom-list li {
+  background: #fff;
+  border: 1px solid var(--c-line);
+  border-left: 5px solid var(--c-accent-soft);
+  border-radius: 12px;
+  padding: 18px 20px;
+  font-size: 1.02rem;
+  font-weight: 500;
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.symptom-list li::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--c-accent);
+  flex-shrink: 0;
+}
+
+/* ===== 3. 医師・初診の流れ ===== */
+.doctor {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: clamp(24px, 4vw, 44px);
+  align-items: center;
+  background: #fff;
+  border-radius: var(--radius-lg);
+  padding: clamp(22px, 4vw, 36px);
+  box-shadow: var(--shadow);
+}
+
+.doctor__photo {
+  margin: 0;
+  aspect-ratio: 3 / 4;
+  border-radius: var(--radius);
+  background:
+    linear-gradient(160deg, var(--c-blue-pale), var(--c-green-pale));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--c-accent-dark);
+  font-weight: 700;
+}
+
+.doctor__message {
+  font-size: 1.02rem;
+  color: var(--c-text-soft);
+}
+
+.doctor__lead {
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--c-text);
+  margin-bottom: 14px;
+}
+
+.flow {
+  margin-top: clamp(36px, 5vw, 52px);
+}
+
+.flow__title {
+  text-align: center;
+  font-size: 1.3rem;
+  color: var(--c-accent-dark);
+  margin-bottom: 28px;
+}
+
+.flow__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  counter-reset: step;
+}
+
+.flow__list li {
+  position: relative;
+  background: #fff;
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius);
+  padding: 30px 22px 24px;
+  text-align: center;
+  box-shadow: var(--shadow-soft);
+  counter-increment: step;
+}
+
+.flow__list li::before {
+  content: counter(step);
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--c-accent);
+  color: #fff;
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-weight: 700;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(63, 143, 138, 0.3);
+}
+
+.flow__step-title {
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin-bottom: 8px;
+}
+
+.flow__step-body {
+  font-size: 0.95rem;
+  color: var(--c-text-soft);
+  line-height: 1.7;
+}
+
+/* ===== 4. アクセス ===== */
+.access {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(24px, 4vw, 40px);
+  align-items: stretch;
+}
+
+.access__map {
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+  min-height: 320px;
+}
+
+.access__map iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 320px;
+  border: 0;
+  display: block;
+}
+
+.info-list {
+  margin: 0;
+}
+
+.info-list__row {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--c-line);
+}
+
+.info-list__row dt {
+  font-weight: 700;
+  color: var(--c-accent-dark);
+}
+
+.info-list__row dd {
+  margin: 0;
+}
+
+.info-list__tel {
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--c-accent-dark);
+}
+
+.info-list__note {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--c-text-soft);
+}
+
+.photos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.photos__item {
+  margin: 0;
+  aspect-ratio: 4 / 3;
+  border-radius: 12px;
+  background: linear-gradient(160deg, var(--c-blue-pale), var(--c-ivory));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--c-text-soft);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+/* 診療時間 */
+.hours {
+  margin-top: clamp(36px, 5vw, 52px);
+  max-width: 720px;
+  margin-inline: auto;
+}
+
+.hours__title {
+  text-align: center;
+  font-size: 1.25rem;
+  color: var(--c-accent-dark);
+  margin-bottom: 18px;
+}
+
+.hours__table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+  font-size: 0.95rem;
+}
+
+.hours__table th,
+.hours__table td {
+  padding: 12px 8px;
+  text-align: center;
+  border: 1px solid var(--c-line);
+}
+
+.hours__table thead th {
+  background: var(--c-accent);
+  color: #fff;
+  font-weight: 700;
+}
+
+.hours__table tbody th {
+  background: var(--c-green-pale);
+  color: var(--c-accent-dark);
+  width: 70px;
+}
+
+.hours__table .is-closed {
+  color: #b0b6b8;
+}
+
+/* 最終CTA */
+.final-cta {
+  margin-top: clamp(40px, 6vw, 64px);
+  text-align: center;
+  background: linear-gradient(170deg, var(--c-blue-pale), var(--c-green-pale));
+  border-radius: var(--radius-lg);
+  padding: clamp(32px, 5vw, 48px) 24px;
+}
+
+.final-cta__lead {
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-weight: 700;
+  font-size: 1.3rem;
+  color: var(--c-accent-dark);
+  margin-bottom: 8px;
+}
+
+.final-cta__num {
+  display: inline-block;
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-weight: 700;
+  font-size: clamp(2rem, 7vw, 2.8rem);
+  color: var(--c-accent-dark);
+  letter-spacing: 0.02em;
+}
+
+.final-cta__hours {
+  color: var(--c-text-soft);
+  margin-bottom: 24px;
+}
+
+.final-cta__btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  justify-content: center;
+}
+
+/* ===== フッター ===== */
+.site-footer {
+  background: var(--c-ivory);
+  border-top: 1px solid var(--c-line);
+  padding-block: 40px;
+  text-align: center;
+}
+
+.site-footer__name {
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-weight: 700;
+  color: var(--c-accent-dark);
+  font-size: 1.1rem;
+}
+
+.site-footer__addr {
+  color: var(--c-text-soft);
+  font-size: 0.9rem;
+  margin-top: 6px;
+}
+
+.site-footer__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  justify-content: center;
+  margin: 22px 0;
+}
+
+.site-footer__nav a {
+  color: var(--c-accent-dark);
+  font-size: 0.92rem;
+  font-weight: 500;
+  border-bottom: 1px solid transparent;
+}
+
+.site-footer__nav a:hover {
+  border-bottom-color: var(--c-accent);
+}
+
+.site-footer__copy {
+  color: var(--c-text-soft);
+  font-size: 0.8rem;
+}
+
+/* ===== スマホ固定CTA ===== */
+.mobile-cta {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: #fff;
+  border-top: 1px solid var(--c-line);
+  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.08);
+  padding: 8px 8px calc(8px + env(safe-area-inset-bottom, 0));
+}
+
+.mobile-cta {
+  grid-template-columns: 1.2fr 1fr 1fr;
+  gap: 8px;
+}
+
+.mobile-cta__btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 10px 4px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  background: var(--c-green-pale);
+  color: var(--c-accent-dark);
+  line-height: 1.2;
+}
+
+.mobile-cta__btn--tel {
+  background: var(--c-accent);
+  color: #fff;
+}
+
+.mobile-cta__btn .ico-phone::before,
+.mobile-cta__btn .ico-pin::before,
+.mobile-cta__btn .ico-clock::before {
+  font-size: 1.15rem;
+}
+
+/* =========================================================
+   レスポンシブ
+   ========================================================= */
+@media (max-width: 880px) {
+  .hero__inner {
+    grid-template-columns: 1fr;
+  }
+
+  .access {
+    grid-template-columns: 1fr;
+  }
+
+  .access__map {
+    min-height: 260px;
+  }
+}
+
+@media (max-width: 640px) {
+  body {
+    /* 固定CTAの高さ分 */
+    padding-bottom: 76px;
+  }
+
+  .site-header__tel-num {
+    font-size: 1.05rem;
+  }
+
+  .hero__cta .btn {
+    flex: 1 1 100%;
+  }
+
+  .symptom-list {
+    grid-template-columns: 1fr;
+  }
+
+  .doctor {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .doctor__photo {
+    max-width: 240px;
+    margin-inline: auto;
+  }
+
+  .flow__list {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .final-cta__btns .btn {
+    flex: 1 1 100%;
+  }
+
+  .mobile-cta {
+    display: grid;
+  }
+}
+
+@media (max-width: 380px) {
+  .site-header__tel-note {
+    display: none;
+  }
+}
