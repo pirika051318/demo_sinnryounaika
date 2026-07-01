@@ -1,0 +1,1155 @@
+/* =========================================================
+   たかまつ内科クリニック - グローバルスタイル
+   - 色は CSS変数（:root）で一括管理
+   - モバイルファースト、768px を境にPC表示へ切り替え
+   - 角丸多め・余白広め・高齢者でも読みやすい文字サイズ
+   ========================================================= */
+
+/* ---------- カラー・サイズのトークン ---------- */
+:root {
+  /* ベース（白・オフホワイト） */
+  --bg: #ffffff;
+  --bg-soft: #fff7fa; /* ほんのりピンクのオフホワイト */
+
+  /* アクセント（薄ピンク） */
+  --pink-soft: #fce4ec; /* 背景・装飾用のごく淡いピンク */
+  --pink: #f5b8cd; /* アクセントのピンク */
+  --pink-deep: #c44e72; /* ボタン・リンク（白文字でも読める濃さ） */
+  --pink-deep-hover: #ad3f61;
+
+  /* 補助カラー（お知らせのタグなどに少しだけ使用） */
+  --blue: #5b9bd5;
+  --green: #7bb98f;
+
+  /* 文字 */
+  --text: #33302f; /* 本文（白背景でしっかり読める濃さ） */
+  --text-muted: #6f6a68; /* 補足テキスト */
+  --on-pink: #ffffff; /* ピンクボタン上の文字 */
+
+  /* 枠・区切り */
+  --border: #f0dfe6;
+  --border-strong: #e6c8d4;
+
+  /* 角丸 */
+  --radius: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  /* 影（控えめ・やわらかく） */
+  --shadow-sm: 0 2px 10px rgba(196, 78, 114, 0.06);
+  --shadow-md: 0 8px 28px rgba(196, 78, 114, 0.1);
+
+  /* レイアウト */
+  --container: 1080px;
+  --gap: 24px;
+}
+
+/* ---------- リセット ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 17px; /* 高齢者でも読みやすい大きめ本文 */
+  line-height: 1.9;
+  -webkit-font-smoothing: antialiased;
+  /* スマホの固定電話バーに隠れないよう下に余白を確保（PCで解除） */
+  padding-bottom: 76px;
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Zen Maru Gothic", "Noto Sans JP", sans-serif;
+  line-height: 1.5;
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* キーボード操作時のフォーカスをはっきり表示（アクセシビリティ） */
+a:focus-visible,
+button:focus-visible,
+iframe:focus-visible {
+  outline: 3px solid var(--pink-deep);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* ---------- 汎用レイアウト ---------- */
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.section {
+  padding: 56px 0;
+}
+
+.section--soft {
+  background: var(--bg-soft);
+}
+
+.icon {
+  flex-shrink: 0;
+}
+
+/* 見出し */
+.heading {
+  margin-bottom: 32px;
+}
+
+.heading--center {
+  text-align: center;
+}
+
+.heading--left {
+  text-align: left;
+}
+
+.heading__kicker {
+  display: block;
+  color: var(--pink-deep);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.heading__title {
+  font-size: 1.6rem;
+  color: var(--text);
+  position: relative;
+  display: inline-block;
+  padding-bottom: 14px;
+}
+
+.heading--center .heading__title::after,
+.heading--left .heading__title::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  height: 4px;
+  width: 48px;
+  border-radius: var(--radius-pill);
+  background: var(--pink);
+}
+
+.heading--center .heading__title::after {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.heading--left .heading__title::after {
+  left: 0;
+}
+
+/* ---------- ボタン ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 26px;
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.4;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease,
+    border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn--lg {
+  padding: 18px 30px;
+  font-size: 1.05rem;
+}
+
+.btn--primary {
+  background: var(--pink-deep);
+  color: var(--on-pink);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn--primary:hover {
+  background: var(--pink-deep-hover);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn--ghost {
+  background: #fff;
+  color: var(--pink-deep);
+  border-color: var(--border-strong);
+}
+
+.btn--ghost:hover {
+  background: var(--pink-soft);
+  transform: translateY(-2px);
+}
+
+/* 矢印つきリンク */
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--pink-deep);
+  font-weight: 700;
+  transition: gap 0.2s ease;
+}
+
+.link-arrow:hover {
+  gap: 12px;
+}
+
+/* =========================================================
+   1. ヘッダー
+   ========================================================= */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+
+.header__inner {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.header__brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-right: auto;
+}
+
+.header__logo {
+  display: inline-flex;
+}
+
+.header__name {
+  display: flex;
+  flex-direction: column;
+}
+
+.header__title {
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--text);
+}
+
+.header__area {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+/* PCナビ（スマホでは非表示） */
+.header__nav {
+  display: none;
+  gap: 4px;
+}
+
+.header__nav-link {
+  padding: 8px 12px;
+  border-radius: var(--radius);
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--text);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.header__nav-link:hover {
+  background: var(--pink-soft);
+  color: var(--pink-deep);
+}
+
+/* PCの電話ボタン（スマホでは非表示） */
+.header__tel {
+  display: none;
+}
+
+.header__tel-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.2;
+}
+
+.header__tel-label {
+  font-size: 0.7rem;
+  font-weight: 500;
+  opacity: 0.9;
+}
+
+.header__tel-number {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+/* ハンバーガー（PCでは非表示） */
+.header__hamburger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.header__bars {
+  position: relative;
+  display: block;
+  width: 26px;
+  height: 18px;
+}
+
+.header__bars span {
+  position: absolute;
+  left: 0;
+  height: 3px;
+  width: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--pink-deep);
+  transition: transform 0.25s ease, opacity 0.25s ease, top 0.25s ease;
+}
+
+.header__bars span:nth-child(1) {
+  top: 0;
+}
+.header__bars span:nth-child(2) {
+  top: 7.5px;
+}
+.header__bars span:nth-child(3) {
+  top: 15px;
+}
+
+/* 開いたとき：×印に変形 */
+.header__bars.is-open span:nth-child(1) {
+  top: 7.5px;
+  transform: rotate(45deg);
+}
+.header__bars.is-open span:nth-child(2) {
+  opacity: 0;
+}
+.header__bars.is-open span:nth-child(3) {
+  top: 7.5px;
+  transform: rotate(-45deg);
+}
+
+/* スマホの開閉メニュー */
+.header__drawer {
+  display: flex;
+  flex-direction: column;
+  padding: 12px 20px 20px;
+  border-top: 1px solid var(--border);
+  background: #fff;
+}
+
+.header__drawer-link {
+  padding: 14px 8px;
+  font-size: 1.05rem;
+  font-weight: 500;
+  border-bottom: 1px solid var(--border);
+}
+
+.header__drawer-tel {
+  margin-top: 16px;
+}
+
+/* =========================================================
+   2. ヒーロー
+   ========================================================= */
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(160deg, #fff7fa 0%, #fdeef4 55%, #fbe4ee 100%);
+  padding: 48px 0 56px;
+}
+
+/* 背景のやわらかい丸 */
+.hero__blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(2px);
+  opacity: 0.7;
+  z-index: 0;
+}
+
+.hero__blob--1 {
+  width: 260px;
+  height: 260px;
+  background: radial-gradient(circle at 30% 30%, #ffd6e6, #fbe4ee);
+  top: -80px;
+  right: -60px;
+}
+
+.hero__blob--2 {
+  width: 180px;
+  height: 180px;
+  background: radial-gradient(circle at 30% 30%, #dcefe4, #eef7f2);
+  bottom: -60px;
+  left: -40px;
+}
+
+.hero__inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.hero__eyebrow {
+  margin: 0 0 12px;
+  color: var(--pink-deep);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.hero__title {
+  font-size: 2rem;
+  color: var(--text);
+  letter-spacing: 0.01em;
+  margin-bottom: 16px;
+}
+
+.hero__lead {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  margin: 0 0 28px;
+}
+
+.hero__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.hero__actions .btn {
+  width: 100%;
+}
+
+.hero__tel {
+  display: block;
+  font-size: 1.25rem;
+  letter-spacing: 0.03em;
+}
+
+.hero__visual {
+  display: flex;
+  justify-content: center;
+}
+
+.hero__card {
+  background: #fff;
+  border-radius: var(--radius-lg);
+  padding: 32px 28px;
+  box-shadow: var(--shadow-md);
+  text-align: center;
+  color: var(--pink-deep);
+  max-width: 340px;
+  width: 100%;
+}
+
+.hero__card-text {
+  margin: 16px 0 0;
+  color: var(--text);
+  font-size: 0.98rem;
+  line-height: 1.7;
+}
+
+/* =========================================================
+   3. 診療時間
+   ========================================================= */
+.hours {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.hours__table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+}
+
+.hours__table th,
+.hours__table td {
+  padding: 14px 6px;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  font-size: 0.95rem;
+}
+
+.hours__table thead th {
+  background: var(--pink-soft);
+  color: var(--text);
+  font-weight: 700;
+}
+
+.hours__table thead th.is-holiday {
+  color: var(--pink-deep);
+}
+
+.hours__table tbody th {
+  background: #fff9fb;
+  text-align: left;
+  padding-left: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.hours__time {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.hours__table td {
+  font-weight: 700;
+  color: var(--pink-deep);
+}
+
+.hours__table td.is-off {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.hours__table th:last-child,
+.hours__table td:last-child {
+  border-right: none;
+}
+
+.hours__table tr:last-child th,
+.hours__table tr:last-child td {
+  border-bottom: none;
+}
+
+.hours__notes {
+  margin: 18px 0 0;
+  padding-left: 1.2em;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+.hours__notes li {
+  margin-bottom: 4px;
+}
+
+/* =========================================================
+   4. 電話予約ブロック
+   ========================================================= */
+.callout {
+  background: linear-gradient(135deg, #fde3ec 0%, #fbd0e0 100%);
+  padding: 48px 0;
+}
+
+.callout__inner {
+  text-align: center;
+}
+
+.callout__lead {
+  margin: 0 0 12px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.callout__tel {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-size: 2.1rem;
+  font-weight: 700;
+  color: var(--pink-deep);
+  letter-spacing: 0.02em;
+}
+
+.callout__tel .icon {
+  width: 26px;
+  height: 26px;
+}
+
+.callout__hours {
+  margin: 8px 0 24px;
+  color: var(--text);
+  font-size: 0.95rem;
+}
+
+.callout__btn {
+  min-width: 220px;
+}
+
+/* =========================================================
+   5. 症状リンク
+   ========================================================= */
+.symptoms {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.symptom-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  padding: 28px 20px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s ease, box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.symptom-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--pink);
+}
+
+.symptom-card__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--pink-soft);
+  color: var(--pink-deep);
+  margin-bottom: 6px;
+}
+
+.symptom-card__title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.symptom-card__desc {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+/* =========================================================
+   6. 院長あいさつ
+   ========================================================= */
+.doctor {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  align-items: center;
+}
+
+.doctor__photo {
+  flex-shrink: 0;
+  width: 200px;
+  height: 200px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(160deg, #fce4ec, #f6d9e4);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--pink-deep);
+  box-shadow: var(--shadow-sm);
+}
+
+.doctor__photo-note {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.doctor__body {
+  flex: 1;
+}
+
+.doctor__name {
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+
+.doctor__cert {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--pink-deep);
+  margin-top: 4px;
+}
+
+.doctor__message {
+  color: var(--text);
+  margin: 12px 0 20px;
+}
+
+/* =========================================================
+   7. 院長ブログ・お知らせ
+   ========================================================= */
+.posts {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+/* スマホ：サムネイル付きの横並びリスト */
+.post {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.post:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.post__thumb {
+  flex-shrink: 0;
+  width: 84px;
+  height: 84px;
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+
+.post--pink {
+  background: linear-gradient(135deg, #f7a8c4, #f28aae);
+}
+.post--blue {
+  background: linear-gradient(135deg, #8fc0e8, #6aa8dd);
+}
+.post--green {
+  background: linear-gradient(135deg, #9ed3ae, #7bb98f);
+}
+
+.post__body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.post__meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.post__date {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.post__category {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--pink-deep);
+  background: var(--pink-soft);
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
+}
+
+.post__title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.section__more {
+  text-align: center;
+  margin-top: 32px;
+}
+
+/* =========================================================
+   8. 診療内容
+   ========================================================= */
+.services {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.service-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 22px;
+  font-size: 1.1rem;
+  font-weight: 500;
+  box-shadow: var(--shadow-sm);
+}
+
+.service-item .icon {
+  color: var(--pink-deep);
+}
+
+/* =========================================================
+   9. アクセス
+   ========================================================= */
+.access {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.access__list {
+  margin: 0;
+}
+
+.access__row {
+  display: flex;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.access__row:first-child {
+  padding-top: 0;
+}
+
+.access__row dt {
+  flex-shrink: 0;
+  width: 68px;
+  font-weight: 700;
+  color: var(--pink-deep);
+}
+
+.access__row dd {
+  margin: 0;
+  color: var(--text);
+}
+
+.access__tel {
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--pink-deep);
+}
+
+.access__map {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  background: var(--pink-soft);
+}
+
+.access__map iframe {
+  display: block;
+  width: 100%;
+  height: 280px;
+  border: 0;
+}
+
+/* =========================================================
+   10. フッター
+   ========================================================= */
+.footer {
+  background: #fdeef4;
+  border-top: 1px solid var(--border);
+  padding: 40px 0 32px;
+}
+
+.footer__inner {
+  text-align: center;
+}
+
+.footer__brand {
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0 0 16px;
+}
+
+.footer__nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 20px;
+  margin-bottom: 20px;
+}
+
+.footer__nav a {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  transition: color 0.2s ease;
+}
+
+.footer__nav a:hover {
+  color: var(--pink-deep);
+}
+
+.footer__copy {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* =========================================================
+   スマホ用：画面下に固定される電話予約バー
+   ========================================================= */
+.mobile-callbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 14px 16px;
+  padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  background: var(--pink-deep);
+  color: var(--on-pink);
+  box-shadow: 0 -4px 20px rgba(196, 78, 114, 0.25);
+}
+
+.mobile-callbar__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.15;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.mobile-callbar__text strong {
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+/* =========================================================
+   PC表示（768px以上）
+   ========================================================= */
+@media (min-width: 768px) {
+  body {
+    font-size: 18px;
+    padding-bottom: 0; /* スマホ固定バーが消えるので余白も解除 */
+  }
+
+  .section {
+    padding: 88px 0;
+  }
+
+  .heading {
+    margin-bottom: 48px;
+  }
+
+  .heading__title {
+    font-size: 2rem;
+  }
+
+  /* ヘッダー：ナビと電話ボタンを表示、ハンバーガーは非表示 */
+  .header__nav {
+    display: flex;
+  }
+
+  .header__tel {
+    display: inline-flex;
+    padding: 10px 20px;
+  }
+
+  .header__hamburger,
+  .header__drawer {
+    display: none;
+  }
+
+  .header__title {
+    font-size: 1.25rem;
+  }
+
+  .header__area {
+    font-size: 0.78rem;
+  }
+
+  /* ヒーロー：左右2カラム */
+  .hero {
+    padding: 80px 0 96px;
+  }
+
+  .hero__inner {
+    flex-direction: row;
+    align-items: center;
+    gap: 48px;
+  }
+
+  .hero__body {
+    flex: 1.1;
+  }
+
+  .hero__visual {
+    flex: 0.9;
+  }
+
+  .hero__title {
+    font-size: 2.8rem;
+  }
+
+  .hero__lead {
+    font-size: 1.15rem;
+  }
+
+  .hero__actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .hero__actions .btn {
+    width: auto;
+  }
+
+  /* 症状リンク：4カラム */
+  .symptoms {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+
+  /* 院長あいさつ：写真＋本文を横並び */
+  .doctor {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 48px;
+  }
+
+  .doctor__photo {
+    width: 240px;
+    height: 240px;
+  }
+
+  /* ブログ：3カラムのカード */
+  .posts {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .post {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .post__thumb {
+    width: 100%;
+    height: 160px;
+    border-radius: 0;
+  }
+
+  .post__body {
+    padding: 18px 20px 22px;
+  }
+
+  /* 診療内容：2カラム */
+  .services {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  /* アクセス：情報＋地図を横並び */
+  .access {
+    flex-direction: row;
+    gap: 40px;
+  }
+
+  .access__info {
+    flex: 1;
+  }
+
+  .access__map {
+    flex: 1.2;
+  }
+
+  .access__map iframe {
+    height: 360px;
+  }
+
+  /* スマホ専用バーはPCでは非表示 */
+  .mobile-callbar {
+    display: none;
+  }
+}
+
+/* さらに広い画面ではヒーロー見出しをより大きく */
+@media (min-width: 1024px) {
+  .hero__title {
+    font-size: 3.1rem;
+  }
+}
+
+/* =========================================================
+   動きを減らす設定を尊重（アクセシビリティ）
+   ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
